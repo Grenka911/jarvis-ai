@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#061321"><title>J.A.R.V.I.S. Media Studio</title>
+<style>
+:root{color-scheme:dark;--cyan:#68ddff;--muted:#91aabd;--line:#1c506b;--panel:#0a1d2c}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0,#123951 0,#081827 45%,#030912 100%);color:#eaf8ff;font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{max-width:820px;margin:auto;padding:calc(18px + env(safe-area-inset-top)) 15px calc(28px + env(safe-area-inset-bottom))}
+header{display:flex;justify-content:space-between;align-items:center;gap:8px}.brand{font-weight:800;letter-spacing:.18em;color:var(--cyan)}.status{font-size:10px;color:#a6e9c5;border:1px solid #286c54;border-radius:20px;padding:5px 8px}
+.hero{text-align:center;padding:24px 0 20px}.reactor{width:126px;height:126px;margin:auto auto 12px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#9aefff 0 5%,#146284 8% 25%,#071b2b 27% 44%,#39c9f0 45% 47%,#09233a 49% 62%,#39c9f0 63% 64%,#071522 66%);box-shadow:0 0 34px #25c9ff55;animation:pulse 4s infinite}@keyframes pulse{50%{filter:brightness(1.35);transform:scale(1.02)}}h1{font-size:25px;letter-spacing:.2em;margin:0;color:#e5faff}.sub{font-size:10px;letter-spacing:.18em;color:var(--muted);margin-top:5px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}.tab{background:#0b2638;border:1px solid #1c526b;border-radius:11px;padding:11px 5px;text-align:center;color:#b9d8e6;font-size:12px}.tab strong{display:block;color:var(--cyan);font-size:13px;margin-bottom:3px}
+.panel{background:#091b2bdc;border:1px solid var(--line);border-radius:15px;padding:15px;margin:12px 0}.heading{font-size:11px;letter-spacing:.15em;color:var(--cyan);margin:0 0 12px}
+.drop{border:1px dashed #3c88a8;border-radius:12px;padding:18px 12px;text-align:center;background:#071725}.drop input{max-width:100%;margin-top:12px;font-size:12px}.hint{font-size:11px;color:var(--muted);margin:9px 0 0}
+button{border:1px solid #42c8ee;background:#0d7197;color:white;border-radius:10px;padding:12px 14px;font:inherit;font-weight:650}button.secondary{background:#10283a;border-color:#24516c}button:disabled{opacity:.5}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row button{flex:1}.field{width:100%;background:#06111d;border:1px solid #24516c;border-radius:10px;padding:12px;color:#fff;font:inherit;margin-top:8px}
+#files{font-size:12px;color:#c9e6f2;margin-top:10px;overflow-wrap:anywhere}.preview{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}.preview video,.preview img{width:100%;max-height:150px;object-fit:cover;border-radius:8px;background:#02070c}
+.output{white-space:pre-wrap;background:#06111d;border:1px solid #173b51;border-radius:10px;padding:12px;font-size:13px;color:#d4edf8;min-height:80px}
+.small{font-size:11px;color:var(--muted)}footer{text-align:center;color:#6f8da1;font-size:10px;padding:15px}
+</style></head>
+<body><main>
+<header><div class="brand">J.A.R.V.I.S.</div><div class="status">● MEDIA STUDIO / 0.2</div></header>
+<section class="hero"><div class="reactor"></div><h1>MEDIA STUDIO</h1><div class="sub">PERSONAL AI MEDIA WORKFLOW</div></section>
+<div class="tabs"><div class="tab"><strong>PHOTO</strong>Фото</div><div class="tab"><strong>VIDEO</strong>Монтаж</div><div class="tab"><strong>COLOR</strong>Цвет</div></div>
+<section class="panel"><h2 class="heading">01 / ДОБАВИТЬ МАТЕРИАЛЫ</h2>
+<div class="drop"><strong>Выбери фото или видео на iPhone</strong><br><span class="small">Файлы остаются на этом устройстве в рамках этой демо-версии.</span><br><input id="media" type="file" accept="image/*,video/*" multiple></div>
+<div id="files">Материалы пока не выбраны.</div><div class="preview" id="preview"></div>
+<p class="hint">Для первого теста выбери 2–5 коротких видеоклипов или несколько фотографий.</p></section>
+<section class="panel"><h2 class="heading">02 / ЗАДАНИЕ ДЖАРВИСУ</h2>
+<label for="goal" class="small">Что нужно получить?</label>
+<select id="goal" class="field"><option>Динамичный ролик для Reels / Shorts / VK Clips</option><option>Спокойный атмосферный ролик</option><option>Отчётное видео с мероприятия</option><option>Промо / рекламный ролик</option><option>Цветокоррекция и улучшение материалов</option><option>Обработка фотографий для публикации</option></select>
+<label for="style" class="small">Стиль монтажа</label><select id="style" class="field"><option>Кинематографичный</option><option>Динамичный, быстрый монтаж</option><option>Минималистичный</option><option>Репортажный</option><option>Энергичный, молодёжный</option></select>
+<label for="notes" class="small">Дополнительные пожелания</label><input id="notes" class="field" placeholder="Например: вертикально, 30 секунд, без резких эффектов">
+<button id="plan" style="width:100%;margin-top:12px">СОЗДАТЬ ПЛАН МОНТАЖА</button>
+</section>
+<section class="panel"><h2 class="heading">03 / ПЛАН РАБОТЫ</h2><div id="result" class="output">Здесь появится черновой план после выбора материалов и задания.</div><p class="hint">Сейчас это локальный прототип: он формирует техническое задание, но ещё не анализирует содержимое клипов и не экспортирует готовый ролик.</p>
+<div class="row" style="margin-top:10px"><button class="secondary" id="copy">КОПИРОВАТЬ ПЛАН</button><button class="secondary" id="reset">СБРОСИТЬ</button></div></section>
+<section class="panel"><h2 class="heading">СОСТОЯНИЕ МОДУЛЕЙ</h2>
+<div class="small">Интерфейс: готов · Локальный выбор файлов: готов · AI-анализ: ещё не подключён · Автоматический рендер: ещё не подключён · Прямая интеграция CapCut: не подтверждена.</div></section>
+<footer>J.A.R.V.I.S. // FREE-FIRST DEVELOPMENT · PROTOTYPE</footer>
+</main>
+<script>
+const picker=document.getElementById('media'),list=document.getElementById('files'),preview=document.getElementById('preview'),result=document.getElementById('result');
+let chosen=[];
+picker.addEventListener('change',()=>{chosen=[...picker.files];list.textContent=chosen.length?chosen.map((f,i)=>`${i+1}. ${f.name} · ${(f.size/1024/1024).toFixed(1)} МБ`).join('\n'):'Материалы пока не выбраны.';preview.replaceChildren();chosen.slice(0,6).forEach(f=>{const url=URL.createObjectURL(f);let el;if(f.type.startsWith('video/')){el=document.createElement('video');el.controls=true;el.src=url}else if(f.type.startsWith('image/')){el=document.createElement('img');el.src=url}else return;preview.append(el)})});
+document.getElementById('plan').onclick=()=>{if(!chosen.length){result.textContent='Сначала выбери хотя бы один фото- или видеофайл.';return}const goal=document.getElementById('goal').value,style=document.getElementById('style').value,notes=document.getElementById('notes').value;const videos=chosen.filter(f=>f.type.startsWith('video/')),photos=chosen.filter(f=>f.type.startsWith('image/'));result.textContent=`J.A.R.V.I.S. — ЧЕРНОВОЕ ТЕХНИЧЕСКОЕ ЗАДАНИЕ\n\nЦель: ${goal}\nСтиль: ${style}\nПожелания: ${notes||'Не указаны'}\n\nМатериалы: ${chosen.length}\nВидео: ${videos.length}\nФото: ${photos.length}\n\nРЕКОМЕНДУЕМЫЙ ПОРЯДОК РАБОТЫ\n1. Просмотреть все исходники и отметить удачные фрагменты.\n2. Отобрать кадры, соответствующие цели ролика.\n3. Собрать черновую последовательность и задать темп.\n4. Выполнить базовую коррекцию экспозиции и баланса белого.\n5. Добавить титры и переходы только там, где они помогают истории.\n6. Проверить звук, громкость и права на музыку.\n7. Экспортировать тест и проверить его перед публикацией.\n\nСЛЕДУЮЩИЙ ЭТАП: подключить AI-анализ файлов и движок рендеринга. Этот прототип пока не монтирует и не загружает файлы на сервер.`};
+document.getElementById('copy').onclick=()=>{if(navigator.clipboard&&result.textContent)navigator.clipboard.writeText(result.textContent).then(()=>alert('План скопирован.')).catch(()=>alert('Не удалось скопировать; выдели текст вручную.'))};
+document.getElementById('reset').onclick=()=>{picker.value='';chosen=[];list.textContent='Материалы пока не выбраны.';preview.replaceChildren();result.textContent='Здесь появится черновой план после выбора материалов и задания.'};
+</script></body></html>
